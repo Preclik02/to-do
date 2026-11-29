@@ -12,7 +12,7 @@ import (
 	"os"
 	"io"
 	"fmt"
-	"log"
+	"bufio"
 	"slices"
 	"strings"
 	"strconv"
@@ -26,6 +26,7 @@ func read_tasks() ([]string, []int) {
 	file, err := os.OpenFile("tasks.md", os.O_RDWR|os.O_APPEND, 0644)
 	if err != nil {
 		fmt.Println("[+] Error while opening the file")
+		return nil, nil
 	}
 	defer file.Close()
 
@@ -33,21 +34,26 @@ func read_tasks() ([]string, []int) {
 	file.Seek(0, io.SeekStart)
 	var file_string string
 	var marks_slice_string_read string
-	fmt.Fscanf(file, "%s\n%s", &file_string, &marks_slice_string_read)
 	// ^^ needs to read the 
 
+	scanner := bufio.NewScanner(file)
+	scanner.Scan()
+	file_string = scanner.Text()
+	scanner.Scan()
+	marks_slice_string_read = scanner.Text()
+
+
 	// -- Split the string into a slice separated words with ";" -- //
-	tasks_slice := strings.Split(file_string, ";")
-	marks_slice_string := strings.Split(marks_slice_string_read, ";")
+	tasks_slice := strings.Split(strings.TrimRight(file_string, ";"), ";")
+	marks_slice_string := strings.Split(strings.TrimRight(marks_slice_string_read, ";"), ";")
 	var marks_slice []int
-	if err == nil {
-		for _, i := range marks_slice_string {
-			mark_int, err := strconv.Atoi(i)
-			if err != nil {
-				log.Fatal(err)
-			}
-			marks_slice = append(marks_slice, mark_int)
+	for _, i := range marks_slice_string {
+		mark_int, err := strconv.Atoi(i)
+		if err != nil {
+			fmt.Println("Error while converting")
+			continue
 		}
+		marks_slice = append(marks_slice, mark_int)
 	}
 
 	// -- return slice since it will be called like `x, y := read_tasks()` -- //
@@ -65,8 +71,9 @@ func write_tasks(tasks_slice []string, marks_slice []int) {
 	for _, i := range tasks_slice {
 		fmt.Fprintf(file, "%s;", i)
 	}
+	fmt.Fprintf(file, "\n")
 	for _, i := range marks_slice {
-		fmt.Fprintf(file, "%s;", i)
+		fmt.Fprintf(file, "%d;", i)
 	}
 	
 	// -- make marking logic -- //
@@ -108,7 +115,6 @@ func main() {
 	// ^^ NewList logic ^^ //
 	var selected_task = prefs.StringWithFallback("task", "none")
 	var selected_mark int = 0
-	var marks_state []int
 	tasks.OnSelected = func(id widget.ListItemID) {
 		selected_task = tasks_slice[id]
 		selected_mark = marks_slice[id]
@@ -129,7 +135,7 @@ func main() {
 		if input.Text != "" {
 			fmt.Println("[+] Add --> "+input.Text)
 			tasks_slice = append(tasks_slice, input.Text)
-			marks_state = append(marks_state, 0)
+			marks_slice = append(marks_slice, 0)
 			input.SetText("")
 			prefs.SetString("task", "")
 			tasks.Refresh()
@@ -144,7 +150,7 @@ func main() {
 		for _, i := range tasks_slice {
 			if i == selected_task {
 				tasks_slice = slices.Delete(tasks_slice, j, j+1)
-				marks_state = slices.Delete(marks_state, j, j+1)
+				marks_slice = slices.Delete(marks_slice, j, j+1)
 			}
 			j++
 		}
