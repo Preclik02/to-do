@@ -46,8 +46,10 @@ func read_tasks() ([]string, []int) {
 	// -- Split the string into a slice separated words with ";" -- //
 	tasks_slice := strings.Split(strings.TrimRight(file_string, ";"), ";")
 	marks_slice_string := strings.Split(strings.TrimRight(marks_slice_string_read, ";"), ";")
+	// -- converting marking string which was read into splited int -- //
 	var marks_slice []int
 	for _, i := range marks_slice_string {
+		// -- actually converting the string to int `Atoi` -- //
 		mark_int, err := strconv.Atoi(i)
 		if err != nil {
 			fmt.Println("Error while converting")
