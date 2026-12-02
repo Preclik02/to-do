@@ -64,12 +64,15 @@ func read_tasks() ([]string, []int) {
 
 func write_tasks(tasks_slice []string, marks_slice []int) {
 
-	file, err := os.OpenFile("tasks.md", os.O_RDWR|os.O_CREATE, 0644)
+	// -- open the file with permisons -- //
+	file, err := os.OpenFile("tasks.md", os.O_TRUNC|os.O_RDWR|os.O_CREATE, 0644)
 	if err != nil {
 		fmt.Println("[+] Error while opening the file")
 	}
+	// -- close the file at the end -- //
 	defer file.Close()
 
+	// -- for loops for writing -- //
 	for _, i := range tasks_slice {
 		fmt.Fprintf(file, "%s;", i)
 	}
@@ -77,11 +80,6 @@ func write_tasks(tasks_slice []string, marks_slice []int) {
 	for _, i := range marks_slice {
 		fmt.Fprintf(file, "%d;", i)
 	}
-	
-	// -- make marking logic -- //
-
-
-
 }
 // ^^ FUNCTIONS ^^ //
 
