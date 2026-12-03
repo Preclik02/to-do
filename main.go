@@ -163,6 +163,16 @@ func main() {
 		fmt.Println("Mark "+selected_task)
 		// -- get the index of selected_task from tasks_slice and use it on marks_state and change it -- //
 		// -- it can be done with for loop -- //
+		
+		var index int
+		for _, temp := range tasks_slice {
+			if temp == selected_task {
+				break
+			}
+			index ++
+		}
+		// -- actual switching the variable -- //
+
 		// -- WRITE FUNCTION -- //
 		write_tasks(tasks_slice, marks_slice)
 	})
