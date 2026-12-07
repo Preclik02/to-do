@@ -16,5 +16,4 @@ Once again I will specify what features will this app have:
 As I have never done a GUI repository or a bigger project than simple tkinter windows the developmnet of this will surely be slow as fuck. I will try my best to do it in few days or so but it will depend on a lot of factors how quickly this will be done. Also by the time I am creating this repository I have not finished `search_engine` ranking system which I am really looking forward to so I will have to do that too while making this project.
 
 # Left to-do
-1. Marking system.
 2. Theme.

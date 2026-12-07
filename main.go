@@ -161,9 +161,8 @@ func main() {
 	})
 	btn_mark := widget.NewButton("Mark Task", func() {
 		fmt.Println("Mark "+selected_task)
-		// -- get the index of selected_task from tasks_slice and use it on marks_state and change it -- //
-		// -- it can be done with for loop -- //
-		
+	
+		// -- change the state -- //
 		var index int
 		for _, temp := range tasks_slice {
 			if temp == selected_task {
@@ -171,6 +170,15 @@ func main() {
 			}
 			index ++
 		}
+
+		if marks_slice[index] == 0 {
+			marks_slice[index] = 1
+			fmt.Println(selected_task+" changed to 1")
+		} else {
+			marks_slice[index] = 0
+			fmt.Println(selected_task+" changed to 0")
+		}
+		tasks.Refresh()
 		// -- actual switching the variable -- //
 
 		// -- WRITE FUNCTION -- //
